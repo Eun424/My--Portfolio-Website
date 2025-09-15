@@ -1,17 +1,13 @@
 import { useState } from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
-// Import your project images
-import EduTechImg from "../assets/images/Edu-Tech.png";
-import ToDoAppImg from "../assets/images/To-Do-App.png";
-import CruzBlogImg from "../assets/images/Cruz-Blog.png";
-
+// No import statements for images needed now
 const projects = [
   {
     title: "Static Website",
     description:
       "A fully responsive static website built using HTML and CSS, showcasing clean layouts and user-friendly design.",
-    image: EduTechImg,
+    image: "./images/Edu-Tech.png", // <- direct path from public folder
     github: "https://github.com/Eun424/Eduford.Int.git",
     live: "https://eduford-world.netlify.app",
   },
@@ -19,7 +15,7 @@ const projects = [
     title: "To-do App",
     description:
       "A collaborative To-do application built with HTML and JavaScript, allowing users to manage tasks efficiently.",
-    image: ToDoAppImg,
+    image: "./images/To-Do-App.png",
     github: "https://github.com/Eun424/git_realistic-do-list.git",
     live: "https://list-ori.netlify.app/",
   },
@@ -27,7 +23,7 @@ const projects = [
     title: "Cruz Blog",
     description:
       "A blog platform where users can add, read, and favorite their stories, built with HTML, CSS, and JavaScript.",
-    image: CruzBlogImg,
+    image: "./images/Cruz-blog.png",
     github: "https://github.com/yourusername/cruz-blog",
     live: "http://thecruzblog.netlify.app",
   },
