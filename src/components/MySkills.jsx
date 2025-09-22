@@ -14,32 +14,38 @@ const MySkills = () => {
   return (
     <section id="skills" className="bg-[#F0F1F3] py-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
+        
         {/* Left Side - Title & Description */}
-        <div className="flex flex-col justify-center mb-6 md:mb-0">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">My Skills</h2>
+        <div className="flex flex-col space-y-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">
+            My Skills
+          </h2>
           <p className="text-[#697484] text-base leading-relaxed max-w-md">
             As a Fullstack Developer, I bring both design and functionality together to create impactful digital products. Below are my strongest skills in frontend and backend development, which I use daily to build efficient and scalable applications.
           </p>
         </div>
 
-        {/* Right Side - Skill Cards with sliding animation on mobile */}
-        <div className="flex space-x-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:gap-6 md:space-x-0">
+        {/* Right Side - Skill Cards */}
+        <div className="flex space-x-6 overflow-x-auto pb-4 pl-4 pr-8 snap-x snap-mandatory md:grid md:grid-cols-3 md:gap-6 md:space-x-0 md:pl-0 md:pr-0">
           {skills.map((skill, index) => (
             <div
               key={index}
-              className="min-w-[200px] md:min-w-0 bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition text-center group flex-shrink-0 transform transition-transform duration-700"
+              className="min-w-[75%] sm:min-w-[45%] md:min-w-0 bg-white p-6 rounded-lg shadow-md hover:shadow-xl text-center group flex-shrink-0 transform transition-transform duration-700 snap-start"
               style={{
                 animation: `slideIn 0.5s ease forwards`,
                 animationDelay: `${index * 0.2}s`,
               }}
             >
               {/* Icon Box */}
-              <div className="w-16 h-16 flex items-center justify-center bg-[#EDD8FF] rounded-md mb-4 mx-auto transition group-hover:bg-[#A53DFF]">
+              <div className="w-16 h-16 flex items-center justify-center bg-[#EDD8FF] rounded-md mb-6 mx-auto transition group-hover:bg-[#A53DFF]">
                 <div className="text-[#A53DFF] transition group-hover:text-white">{skill.icon}</div>
               </div>
-              <h3 className="text-lg font-semibold text-black mb-2">{skill.title}</h3>
-              <p className="text-[#697484] text-sm">{skill.description}</p>
+              <h3 className="text-lg font-semibold text-black mb-3">
+                {skill.title}
+              </h3>
+              <p className="text-[#697484] text-sm leading-relaxed">
+                {skill.description}
+              </p>
             </div>
           ))}
         </div>
@@ -53,7 +59,7 @@ const MySkills = () => {
             100% { transform: translateX(0); opacity: 1; }
           }
 
-          /* Optional: hide scrollbar on mobile */
+          /* Hide scrollbar */
           .overflow-x-auto::-webkit-scrollbar { display: none; }
           .overflow-x-auto { -ms-overflow-style: none; scrollbar-width: none; }
         `}
